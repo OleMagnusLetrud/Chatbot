@@ -44,6 +44,7 @@ Open http://localhost:5173 and start chatting.
 
 1. Add a prompt for them to `FIGURE_PROMPTS` in [app/main.py](app/main.py).
 2. Add a button for them in [frontend/src/App.jsx](frontend/src/App.jsx).
+3. New figures will not have pictures so this will need to be added manually as well.
 
 ## Common problems
 
