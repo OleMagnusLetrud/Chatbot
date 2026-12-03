@@ -103,7 +103,7 @@ useEffect(() => {
           <h3>Past chats</h3>
           {sessions.map(s => (
             <div key={s.session_id} className="session-item" onClick={() => loadSession(s.session_id, s.figure)}>
-              <strong>{s.figure}</strong>
+              <strong className="chats">Figure: {s.figure} <br /> User: {s.first_message}</strong>
               <span>{s.started.slice(0, 10)}</span>
             </div>
           ))}

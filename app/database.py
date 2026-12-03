@@ -46,11 +46,14 @@ def get_sessions() -> list:
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT session_id, figure, MIN(timestamp)
+        SELECT session_id, figure, MIN(timestamp),
+        (SELECT text FROM messages AS first
+        WHERE first.session_id = messages.session_id AND first.role = 'user'
+        ORDER BY first.id ASC LIMIT 1)
         FROM messages
         GROUP BY session_id
         ORDER BY MIN(timestamp) DESC
     """)
     rows = cursor.fetchall()
     conn.close()
-    return[{"session_id": row[0], "figure": row[1], "started": row[2]} for row in rows]
+    return[{"session_id": row[0], "first_message": row[3], "figure": row[1], "started": row[2]} for row in rows]

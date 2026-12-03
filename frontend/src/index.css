@@ -161,3 +161,10 @@ img{
   font-size: 12px;
   color: #aaa;
 }
+
+.chats {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+}
